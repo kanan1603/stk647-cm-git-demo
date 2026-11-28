@@ -12,3 +12,4 @@ Kurallar için `CM_PLAN.md` dosyasına bakınız.
 ```
 python -m ksa.kayit ornek/platform_ci.csv
 ```
+# deneme
