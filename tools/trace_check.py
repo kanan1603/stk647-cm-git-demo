@@ -8,7 +8,7 @@ Depodaki kayıtların CM planına uyup uymadığını ölçer ve bir rapor üret
   4. Gereklilik → sürüm (ters yön): her gereklilik hangi sürümlerde yer alıyor?
   5. (İsteğe bağlı) GitHub API ile PR onay kayıtları: GITHUB_TOKEN ve GITHUB_REPOSITORY verilirse.
 
-Kullanım:  python tools/trace_check.py [--since v1.0.0] [--json rapor.json] [--md rapor.md]
+Kullanım:  python tools/trace_check.py [--since v1.0.0] [--head <sha>] [--json rapor.json] [--md rapor.md]
 Çıkış kodu: kural ihlali veya kopuk halka varsa 1, yoksa 0.
 """
 import argparse
@@ -84,11 +84,12 @@ def github_reviews(pr):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--since", default=None, help="başlangıç etiketi (varsayılan: ilk commit)")
+    ap.add_argument("--head", default="HEAD", help="denetlenecek uç commit (CI'da PR'ın kendi ucu; sentetik birleştirme değil)")
     ap.add_argument("--json", default=None)
     ap.add_argument("--md", default=None)
     a = ap.parse_args()
 
-    rng = f"{a.since}..HEAD" if a.since else "HEAD"
+    rng = f"{a.since}..{a.head}" if a.since else a.head
     rows = commits(rng)
     report = {"commit_kurali": [], "birlestirme": [], "zincir": [], "gereklilik_surum": {}, "onaylar": {}}
     bad = 0

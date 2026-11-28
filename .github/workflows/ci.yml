@@ -42,7 +42,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-        run: python tools/trace_check.py --md trace-report.md --json trace-report.json
+        run: python tools/trace_check.py --head "${{ github.event.pull_request.head.sha || github.sha }}" --md trace-report.md --json trace-report.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
