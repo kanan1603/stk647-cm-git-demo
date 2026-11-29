@@ -21,7 +21,7 @@ import urllib.request
 
 TALEP = re.compile(r"\b(CR|PR)-(\d+)\b")
 GEREK = re.compile(r"\[(REQ-SW-\d+)\]")
-PRNO = re.compile(r"PR #(\d+)")
+PRNO = re.compile(r"(?:PR|pull request) #(\d+)")
 RELEASE_MSG = re.compile(r"^release/")
 
 
