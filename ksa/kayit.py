@@ -36,11 +36,10 @@ def rapor(kayitlar):
     """Durum raporu: öğe sayısı ve türe göre dağılım."""
     if not kayitlar:  # PR-17: boş kayıt dosyasında çökme
         return {"toplam": 0, "turler": {}}
-    turler, dallar = {}, {}
+    turler = {}
     for k in kayitlar:
         turler[k["tur"]] = turler.get(k["tur"], 0) + 1
-        dallar[k.get("dal", "?")] = dallar.get(k.get("dal", "?"), 0) + 1  # CR-47: DAL dağılımı
-    return {"toplam": len(kayitlar), "turler": turler, "dallar": dallar}
+    return {"toplam": len(kayitlar), "turler": turler}
 
 
 if __name__ == "__main__":
